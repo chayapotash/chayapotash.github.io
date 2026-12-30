@@ -490,6 +490,19 @@ document.querySelectorAll('.to-works').forEach(link => {
   link.addEventListener('blur', startAnimation);
 });
 
+// במחשב כתובת המייל פותחת מייל מוכן ב-Gmail. בטלפון נשארת אפליקציית המייל
+if (matchMedia('(hover: hover)').matches) {
+  const mailLink = contact.querySelector('[href^="mailto:"]');
+  const mail = new URL(mailLink.href);
+  const gmail = new URL('https://mail.google.com/mail/?view=cm&fs=1');
+  gmail.searchParams.set('to', mail.pathname);
+  gmail.searchParams.set('su', mail.searchParams.get('subject'));
+  gmail.searchParams.set('body', mail.searchParams.get('body'));
+  mailLink.href = gmail;
+  mailLink.target = '_blank';
+  mailLink.rel = 'noopener';
+}
+
 document.querySelector('#open-contact').addEventListener('click', () => contact.showModal());
 contact.addEventListener('click', event => {
   if (event.target === contact) contact.close();

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POTASH | האתר בבנייה</title>
+  <meta name="description" content="סטודיו POTASH של חיה: מיתוג, עיצוב ודיגיטל. האתר בבנייה, ובינתיים אפשר לצפות בעבודות.">
+  <!-- מה שמופיע כששולחים את הקישור בוואטסאפ ובמייל -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chayapotash.github.io/">
+  <meta property="og:title" content="POTASH | מיתוג, עיצוב ודיגיטל">
+  <meta property="og:description" content="האתר בבנייה, ובינתיים אפשר לצפות בעבודות.">
+  <meta property="og:image" content="https://chayapotash.github.io/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231E1E22'/%3E%3Cpath d='M21 21L11 11M11 18V11H18' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&display=swap">
+  <style>
+:root {
+  --background: #FCFCFC;
+  --ink: #1E1E22;
+  --blue: #3D3BFF;
+  --white: #FFFFFF;
+  /* רוחב הקומפוזיציה: כל הגדלים נגזרים ממנו, כדי שהיחסים יישמרו בכל מסך מחשב */
+  --stage: min(100vw, 150vh);
+  --circle-size: calc(var(--stage) * .18);
+  --circle-gap: calc(var(--stage) * .035);
+  --text-gap: calc(var(--stage) * .053);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--blue);
+  font: 500 20px/1.4 Heebo, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+/* הקווים */
+.lines {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lines path {
+  fill: none;
+  stroke: var(--ink);
+}
+
+.grid-lines, .static-lines { stroke: var(--ink); stroke-opacity: .42; }
+.rising-arrow { stroke-width: 2; }
+
+/* מבנה הדף */
+main {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(36px, 8vh, 96px);
+  padding: 48px 0;
+}
+
+/* 63% מרוחב הקומפוזיציה, כמו בגיף, כדי שהקווים תמיד יחצו את האותיות */
+.logo {
+  width: calc(var(--stage) * .6314);
+  height: auto;
+}
+
+.logo-part { fill: var(--ink); }
+.logo-paint .logo-part { fill: inherit; }
+
+/* הכחול מופיע מיד בטור של העכבר, בדיוק עד הקווים, ונמוג מהר כשעוזבים */
+.logo-paint {
+  fill: var(--blue);
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.logo-paint.is-blue {
+  opacity: 1;
+  transition: none;
+}
+
+/* העיגול משמאל לקו האמצעי, הכיתוב מימינו */
+.content {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.text {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  margin-left: var(--text-gap);
+}
+
+.circle {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+  margin-right: var(--circle-gap);
+  width: var(--circle-size);
+  height: var(--circle-size);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ink);
+  transition: scale .5s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.circle svg { display: block; width: 100%; height: 100%; }
+
+.arrow {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  transition: transform .55s cubic-bezier(.7, 0, .2, 1);
+}
+
+.arrow-next { transform: translate(100px, 100px); }
+
+.content:has(.to-works:hover, .to-works:focus-visible) .circle { scale: 1.16; }
+.content:has(.to-works:hover, .to-works:focus-visible) .arrow { transform: translate(-100px, -100px); }
+.content:has(.to-works:hover, .to-works:focus-visible) .arrow-next { transform: none; }
+
+h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(26px, var(--stage) * .025, 36px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.works-text {
+  display: block;
+  width: fit-content;
+  margin: 10px 0 24px;
+  font-size: clamp(16px, var(--stage) * .0155, 22px);
+  white-space: nowrap;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+/* יצירת קשר */
+.button {
+  display: block;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+  transition: background .25s, color .25s, border-color .25s;
+}
+
+.button:hover {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--white);
+}
+
+.contact {
+  width: min(400px, calc(100vw - 32px));
+  padding: 32px;
+  border: 1.5px solid var(--ink);
+  background: var(--background);
+  color: var(--blue);
+}
+
+.contact::backdrop { background: rgb(30 30 34 / .35); }
+
+.contact h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.contact a {
+  display: block;
+  width: fit-content;
+  padding: 8px 0;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.contact .button { margin-top: 24px; }
+
+/* נייד וטאבלט */
+@media (max-width: 760px) {
+  :root {
+    --stage: 100vw;
+    --circle-size: clamp(88px, 27vw, 120px);
+    --circle-gap: 0px;
+    --text-gap: 26px;
+  }
+
+  .content { grid-template-columns: auto auto; justify-content: center; }
+
+  body { font-size: clamp(16px, 4.5vw, 20px); }
+  .logo { width: 78vw; }
+  h1 { font-size: clamp(20px, 5.6vw, 26px); }
+  .works-text { margin-bottom: 18px; font-size: clamp(14px, 4vw, 16px); }
+  .button { font-size: inherit; padding: 0 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+  </style>
+</head>
+<body>
+  <svg class="lines" aria-hidden="true">
+    <!-- קווים קבועים, למקרה שהסקריפט לא רץ -->
+    <g class="static-lines"><line x1="25%" x2="25%" y2="100%"/><line x1="50%" x2="50%" y2="100%"/><line x1="75%" x2="75%" y2="100%"/></g>
+    <path class="grid-lines"/>
+    <path class="rising-arrow"/>
+  </svg>
+
+  <main>
+    <svg class="logo" viewBox="68 28 1457 560" role="img" aria-label="POTASH">
+      <g fill-rule="evenodd">
+        <g class="logo-part" data-part="h"><path d="M1309 32H1361V227C1376 203 1402 191 1436 191C1490 191 1521 220 1521 272V417H1469V280C1469 250 1452 232 1423 232C1385 232 1361 262 1361 312V417H1309Z"/></g>
+        <g class="logo-part" data-part="as"><path d="M798 200H1010V417H960V357H950C938 400 912 425 870 425C826 425 797 392 797 350C797 300 840 252 888 252H918L930 241H798ZM960 241L898 284C866 306 850 322 850 342C850 368 868 385 893 385C935 385 960 345 960 300Z"/><path d="M1267 242C1245 208 1208 191 1160 191C1095 191 1055 220 1055 262C1055 300 1080 320 1130 322L1185 325C1210 327 1221 337 1221 352C1221 374 1200 386 1162 386C1125 386 1098 368 1088 335L1046 364C1065 402 1107 425 1162 425C1232 425 1273 395 1273 348C1273 308 1247 288 1195 285L1140 282C1115 280 1104 272 1104 258C1104 240 1125 229 1158 229C1190 229 1210 242 1222 268Z"/></g>
+        <g class="logo-part" data-part="ot"><path d="M334 308a120 117 0 1 0 240 0a120 117 0 1 0 -240 0ZM384 308a70 76 0 1 0 140 0a70 76 0 1 0 -140 0Z"/><path d="M637 132L688 107V200H774V241H688V338C688 362 700 377 722 377H774V417H715C665 417 637 390 637 335V241H577V200H637Z"/></g>
+        <g class="logo-part" data-part="p"><path d="M72 200H123V583H72Z"/><path d="M75 308a119 117 0 1 0 238 0a119 117 0 1 0 -238 0ZM124 308a70 76 0 1 0 140 0a70 76 0 1 0 -140 0Z"/></g>
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="text">
+        <h1>האתר בבנייה</h1>
+        <a class="works-text to-works" href="https://www.behance.net/490cef39" target="_blank" rel="noopener">לצפייה בעבודות לחצי כאן<span class="sr-only"> (נפתח בחלונית חדשה)</span></a>
+        <button class="button" type="button" id="open-contact" aria-haspopup="dialog">יצירת קשר</button>
+      </div>
+      <!-- אותו קישור כמו הכיתוב, ולכן קורא מסך ומקלדת מדלגים עליו -->
+      <a class="circle to-works" href="https://www.behance.net/490cef39" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <svg viewBox="-60 -60 120 120">
+          <path class="arrow" d="M17 17L-17 -17M-17 10V-17H10"/>
+          <path class="arrow arrow-next" d="M17 17L-17 -17M-17 10V-17H10"/>
+        </svg>
+      </a>
+    </div>
+  </main>
+
+  <dialog class="contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">חיה פוטאש</h2>
+    <a href="tel:+972548563016" dir="ltr">054-8563016</a>
+    <a href="mailto:8563016@gmail.com" dir="ltr">8563016@gmail.com</a>
+    <form method="dialog"><button class="button">סגירה</button></form>
+  </dialog>
+
+  <script>
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const linesPath = document.querySelector('.grid-lines');
+const risingArrow = document.querySelector('.rising-arrow');
+const logo = document.querySelector('.logo');
+const logoParts = document.querySelectorAll('.logo-part');
+const circle = document.querySelector('.circle');
+const contact = document.querySelector('#contact');
+
+// במנוחה הקווים ישרים. כשהעכבר זז הם מתעקלים סביבו בעדינות, ואז חוזרים בלי לרטוט
+// המקומות שבהם הקווים חוצים את הלוגו בגיף: h, בין t ל-a, ו-p (ביחידות של ציור הלוגו)
+const LINE_POSITIONS = [1373, 796, 219];
+const BEND = 4;            // עוצמת העיקול, בפיקסלים
+const BEND_WIDTH = 0.08;    // עד כמה רחוק מהעכבר מרגישים אותו, יחסית לרוחב הלוגו
+const BEND_HEIGHT = 0.42;   // אורך העיקול, יחסית לגובה המסך
+const FOLLOW_TIME = 0.07;   // בכמה שניות העיקול משיג את העכבר
+const RISE_TIME = 0.12;
+const SETTLE_TIME = 0.16;
+const IDLE_AFTER = 60;    // אלפיות שנייה בלי תזוזה שאחריהן הקווים חוזרים
+const POINT_GAP = 6;
+
+// כמו בגיף: העיגול דוחף את הקווים, וכשהוא נולד הם נמתחים ונרגעים
+const CIRCLE_PUSH = 0.42;   // יחסית לרדיוס העיגול
+const WAVE = 0.063;         // יחסית לרוחב הלוגו
+const WAVE_DURATION = 2.4;  // בשניות
+
+// זמני הפתיחה, באלפיות שנייה
+const ARROW_START = 300;
+const ARROW_DURATION = 950;
+const CIRCLE_START = 1150;
+
+// עותק כחול של הלוגו לכל טור, שנראה רק בין שני הקווים של הטור
+const columns = [0, 1, 2, 3].map(index => {
+  const svg = 'http://www.w3.org/2000/svg';
+  const clip = document.createElementNS(svg, 'clipPath');
+  const shape = document.createElementNS(svg, 'path');
+  const frame = document.createElementNS(svg, 'g');
+  const paint = document.createElementNS(svg, 'g');
+
+  clip.id = `column-${index}`;
+  clip.append(shape);
+  frame.setAttribute('clip-path', `url(#${clip.id})`);
+  paint.setAttribute('class', 'logo-paint');
+  logoParts.forEach(part => paint.append(part.cloneNode(true)));
+  frame.append(paint);
+  return { clip, shape, frame, paint };
+});
+columns.forEach(({ clip, frame }) => logoParts[0].parentNode.append(clip, frame));
+
+const pointer = { x: 0, y: 0, movedAt: -Infinity };
+const bend = { x: 0, y: 0, strength: 0 };
+let waveStart = Infinity;
+let lastFrame = 0;
+let running = false;
+
+function circleCenter() {
+  const box = circle.getBoundingClientRect();
+  return { x: box.left + box.width / 2, y: box.top + box.height / 2, radius: box.width / 2 };
+}
+
+function linePositions() {
+  const box = logo.getBoundingClientRect();
+  const { x, width } = logo.viewBox.baseVal;
+  return LINE_POSITIONS.map(position => box.left + (position - x) / width * box.width);
+}
+
+function waveOffset() {
+  const time = (performance.now() - waveStart) / 1000;
+  if (time < 0 || time > WAVE_DURATION) return 0;
+  return WAVE * Math.exp(-1.9 * time) * Math.sin(8.5 * time);
+}
+
+// הנקודות של קו אחד: הדחיפה של העיגול, הגל שלו והעיקול סביב העכבר
+function linePoints(x) {
+  const height = innerHeight;
+  const logoWidth = logo.getBoundingClientRect().width;
+  const center = circleCenter();
+  const side = x < center.x ? -1 : 1;
+  const isNear = Math.abs(x - center.x) < logoWidth * 0.3;
+  const circlePush = side * center.radius * CIRCLE_PUSH * (isNear ? 1 : 0.5);
+  const wave = side * waveOffset() * logoWidth;
+
+  // הדחיפה מתאפסת בדיוק כשהעכבר על הקו, ולכן המעבר מצד לצד חלק
+  const distance = (x - bend.x) / (logoWidth * BEND_WIDTH);
+  const mousePush = BEND * bend.strength * distance * Math.exp((1 - distance ** 2) / 2);
+
+  const points = [];
+  for (let y = 0; y < height + POINT_GAP; y += POINT_GAP) {
+    const aroundCircle = Math.exp(-(((y - center.y) / Math.max(1, center.radius)) ** 2));
+    const aroundMouse = Math.exp(-(((y - bend.y) / (height * BEND_HEIGHT)) ** 2));
+    points.push([
+      x + circlePush * aroundCircle + wave * Math.sin(Math.PI * y / height) + mousePush * aroundMouse,
+      y,
+    ]);
+  }
+  return points;
+}
+
+function toPath(points) {
+  return `M${points.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join('L')}`;
+}
+
+function drawLines() {
+  const lines = linePositions().map(linePoints);
+  linesPath.setAttribute('d', lines.map(toPath).join(''));
+
+  // גבולות הצביעה עוברים על הקווים עצמם, ביחידות של ציור הלוגו
+  const box = logo.getBoundingClientRect();
+  const view = logo.viewBox.baseVal;
+  const scale = view.width / box.width;
+  const toLogo = ([x, y]) => [(x - box.left) * scale + view.x, (y - box.top) * scale + view.y];
+  const edges = [[[innerWidth, 0], [innerWidth, innerHeight]], ...lines, [[0, 0], [0, innerHeight]]]
+    .map(points => points.map(toLogo));
+  columns.forEach(({ shape }, index) => {
+    shape.setAttribute('d', `${toPath([...edges[index], ...edges[index + 1].slice().reverse()])}Z`);
+  });
+}
+
+function approach(current, target, time, seconds) {
+  return target + (current - target) * Math.exp(-seconds / time);
+}
+
+function animate(now) {
+  const seconds = Math.min((now - lastFrame) / 1000, 0.05);
+  lastFrame = now;
+  const isMoving = now - pointer.movedAt < IDLE_AFTER;
+
+  bend.x = approach(bend.x, pointer.x, FOLLOW_TIME, seconds);
+  bend.y = approach(bend.y, pointer.y, FOLLOW_TIME, seconds);
+  bend.strength = approach(bend.strength, isMoving ? 1 : 0, isMoving ? RISE_TIME : SETTLE_TIME, seconds);
+  if (!isMoving && bend.strength < 0.01) bend.strength = 0;
+
+  drawLines();
+  const isCircleMoving = circle.getAnimations().length > 0 || now - waveStart < WAVE_DURATION * 1000;
+  if (isMoving || bend.strength || isCircleMoving) requestAnimationFrame(animate);
+  else running = false;
+}
+
+function startAnimation() {
+  if (running || reducedMotion) return;
+  running = true;
+  lastFrame = performance.now();
+  requestAnimationFrame(animate);
+}
+
+// חלקי האותיות שבטור של העכבר נצבעים בכחול
+function paintColumn(column) {
+  columns.forEach(({ paint }, index) => paint.classList.toggle('is-blue', index === column));
+}
+
+function onPointer(event) {
+  pointer.x = event.clientX;
+  pointer.y = event.clientY;
+  pointer.movedAt = performance.now();
+  if (!bend.strength) {
+    bend.x = pointer.x;
+    bend.y = pointer.y;
+  }
+  // הטורים נספרים מימין: כמה קווים נמצאים מימין לעכבר
+  paintColumn(linePositions().filter(x => event.clientX < x).length);
+  startAnimation();
+}
+
+function easeInOut(t) {
+  const x = Math.min(1, Math.max(0, t));
+  return x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+}
+
+// חץ דק שעולה מתחתית המסך ומתכווץ לנקודה שבה נולד העיגול
+function riseArrow() {
+  const start = performance.now();
+  const frame = now => {
+    const progress = (now - start) / ARROW_DURATION;
+    if (progress >= 1) {
+      risingArrow.removeAttribute('d');
+      return;
+    }
+    const target = circleCenter();
+    const bottom = innerHeight;
+    const tip = bottom + (target.y - bottom) * easeInOut(progress / 0.75);
+    const tail = bottom + (target.y - bottom) * easeInOut((progress - 0.35) / 0.65);
+    const wing = Math.min(12, tail - tip);
+    risingArrow.setAttribute('d',
+      `M${target.x} ${tail}V${tip}M${target.x - wing} ${tip + wing}L${target.x} ${tip}L${target.x + wing} ${tip + wing}`);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+function playIntro() {
+  setTimeout(riseArrow, ARROW_START);
+  circle.animate([{ scale: 0 }, { scale: 1.14, offset: 0.6 }, { scale: 1 }],
+    { delay: CIRCLE_START, duration: 750, easing: 'ease-out', fill: 'backwards' });
+  waveStart = performance.now() + CIRCLE_START;
+  startAnimation();
+}
+
+addEventListener('pointermove', onPointer);
+addEventListener('pointerdown', onPointer);
+document.documentElement.addEventListener('pointerleave', () => paintColumn(null));
+addEventListener('resize', drawLines);
+// גם במקלדת: העיגול גדל והקווים מגיבים
+document.querySelectorAll('.to-works').forEach(link => {
+  link.addEventListener('focus', startAnimation);
+  link.addEventListener('blur', startAnimation);
+});
+
+document.querySelector('#open-contact').addEventListener('click', () => contact.showModal());
+contact.addEventListener('click', event => {
+  if (event.target === contact) contact.close();
+});
+
+if (!reducedMotion) playIntro();
+drawLines();
+document.querySelector('.static-lines').remove();
+  </script>
+</body>
+</html>
